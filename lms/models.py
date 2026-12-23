@@ -1,8 +1,15 @@
-
+from django.contrib.auth.models import User
 from django.db import models
 
 
 class Lecturer(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="lecturer_profile"
+    )
     name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
 
@@ -11,12 +18,18 @@ class Lecturer(models.Model):
 
 
 class Student(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="student_profile"
+    )
     name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
 
     def __str__(self):
         return self.name
-
 
 
 class Course(models.Model):
@@ -37,7 +50,6 @@ class Course(models.Model):
 
     def __str__(self):
         return self.title
-
 
 
 class Lesson(models.Model):
